@@ -761,7 +761,10 @@ function switchTab(tabId) {
 <script>
 let db = null;
 const FIREBASE_DB_URL = "https://sudataxi-bridge-default-rtdb.firebaseio.com";
-const EMBEDDED_YT_API_KEY = "AIzaSyCBOwims25QvRUSO2RggHkcreytDpEJGBU"; // 🔑 YouTube API 내장 v1.3.30
+// 🔒 보안: YouTube API 키는 코드에 내장하지 않습니다.
+// 우측 상단 🔑 버튼(promptAndSaveYTKey)으로 기기에서 한 번 입력하면 localStorage('YT_API_KEY')에만 저장됩니다.
+// 키가 없으면 Piped/Invidious 대체 경로로 검색이 그대로 동작합니다.
+const EMBEDDED_YT_API_KEY = "";
 
 // ==========================================
 // 1. 순수 데이터 구조 초기화
@@ -1654,7 +1657,7 @@ function updateCurrentQueryLikeBtn() {
   if (btn && currentPlayingVideo) btn.innerText = likedVideos.includes(currentPlayingVideo.id) ? '❤️' : '🤍';
 }
 function promptAndSaveYTKey() {
-  const k = prompt('YouTube Data API 키를 입력하세요 (기본키 내장됨)\n취소하면 기본키 유지:', (localStorage.getItem('YT_API_KEY') || (typeof EMBEDDED_YT_API_KEY !== 'undefined' ? EMBEDDED_YT_API_KEY : '')) || '')
+  const k = prompt('YouTube Data API 키를 입력하세요 (Google Cloud Console에서 발급)\n빈칸으로 두면 내장 키 없이 Piped/Invidious로 검색합니다:', (localStorage.getItem('YT_API_KEY') || (typeof EMBEDDED_YT_API_KEY !== 'undefined' ? EMBEDDED_YT_API_KEY : '')) || '')
 // prompt('YouTube Data API 키를 입력하세요 (Google Cloud Console에서 발급):', ((localStorage.getItem('YT_API_KEY') || EMBEDDED_YT_API_KEY)));
   if (k !== null) {
     localStorage.setItem('YT_API_KEY', k.trim());
